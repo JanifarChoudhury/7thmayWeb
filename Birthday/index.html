@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 🎉</title>
+
+<style>
+    #cake {
+  font-size: 120px;
+  margin: 20px;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+button {
+  touch-action: manipulation;
+}
+.cut {
+  transform: scale(0.5) rotate(20deg);
+  opacity: 0;
+}
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+}
+
+/* ===== HERO SECTION ===== */
+#page1 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  color: white;
+  font-size: 40px;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #fff; }
+  to { text-shadow: 0 0 25px #ff4da6; }
+}
+
+img {
+  width: 180px;
+  border-radius: 20px;
+  margin-bottom: 15px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* ===== QUESTION PAGE ===== */
+#page2 {
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* YES button runaway */
+#yes {
+  position: absolute;
+  background: #4CAF50;
+  color: white;
+}
+
+#no {
+  background: red;
+  color: white;
+}
+
+/* ===== FINAL PAGE ===== */
+#page3 {
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* ===== BALLOONS ===== */
+.balloon {
+  position: absolute;
+  bottom: -100px;
+  width: 40px;
+  height: 55px;
+  border-radius: 50%;
+  animation: floatUp linear infinite;
+  opacity: 0.9;
+}
+
+.balloon::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 30px;
+  background: rgba(255,255,255,0.6);
+  left: 50%;
+  top: 55px;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); }
+  to { transform: translateY(-120vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎉 PAGE 1 -->
+<div id="page1">
+  <img src="Birthday girl.jpg" />
+  <h1>Happy Birthday 🎉</h1>
+  <button onclick="start()">Start Surprise</button>
+</div>
+
+<!-- 😏 PAGE 2 -->
+<div id="page2">
+  <h2>Are you excited? 😏</h2>
+
+  <button id="yes" onclick="reveal()">YES</button>
+  <button id="no" onclick="alert('Wrong answer 😜')">NO</button>
+</div>
+<div id="cakePage" style="display:none; height:100vh; justify-content:center; align-items:center; flex-direction:column; text-align:center; font-family:Arial;">
+  
+  <h1>🎂 Cake Time!</h1>
+
+  <div id="cake">🎂</div>
+
+  <button onclick="cutCake()">Cut Cake ✂️</button>
+
+</div>
+<!-- 🎁 PAGE 3 -->
+<!-- <div id="page3">
+  <h1>🎉 Surprise Unlocked! 🎉</h1>
+  <p>Your birthday website is live 💖</p>
+  <a href="YOUR_MAIN_WEBSITE_LINK_HERE">
+    <button>Go to Surprise</button>
+  </a>
+</div> -->
+<div id="surprisePage" style="display:none; height:100vh; justify-content:center; align-items:center; flex-direction:column; text-align:center; font-family:Arial;">
+
+  <h1>💖 Here's a surprise for you 💖</h1>
+
+  <button onclick="finalPage()" style="padding:15px 25px; font-size:18px; border:none; border-radius:10px; cursor:pointer;">
+    Click to Continue 🎁
+  </button>
+
+</div>
+<div id="finalPage" style="display:none; height:100vh; justify-content:center; align-items:center; flex-direction:column; text-align:center; font-family:Arial; background:linear-gradient(135deg,#ffe29f,#ffa99f);">
+
+  <h1>🎉 Congratulations! 🎉</h1>
+
+  <h2>Your website is LIVE 💖</h2>
+
+  <p>You made it to the end 😄</p>
+
+</div>
+<!-- 🎊 CONFETTI -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+/* ===== PAGE SWITCH ===== */
+function start(){
+  document.getElementById("page1").style.display = "none";
+  document.getElementById("page2").style.display = "flex";
+}
+
+/* ===== RUNAWAY YES BUTTON ===== */
+const yesBtn = document.getElementById("yes");
+
+let tries = 0;
+let locked = false;
+
+yesBtn.addEventListener("mouseover", () => {
+  if (locked) return;
+
+  tries++;
+
+  const x = Math.random() * (window.innerWidth - 120);
+  const y = Math.random() * (window.innerHeight - 120);
+
+  yesBtn.style.position = "absolute";
+  yesBtn.style.transition = "0.25s ease";
+  yesBtn.style.left = x + "px";
+  yesBtn.style.top = y + "px";
+
+  if (tries >= 4) {
+    locked = true;
+
+    // fix it in place (stop moving)
+    yesBtn.style.left = "50%";
+    yesBtn.style.top = "60%";
+    yesBtn.style.transform = "translate(-50%, -50%)";
+
+    yesBtn.innerText = "OK OK CLICK ME 😭";
+  }
+});
+
+/* ===== FINAL REVEAL ===== */
+function reveal(){
+  document.getElementById("page2").style.display = "none";
+  document.getElementById("page3").style.display = "flex";
+
+  // big confetti blast
+  setInterval(() => {
+    confetti({
+      particleCount: 100,
+      spread: 90,
+      origin: { y: 0.6 }
+    });
+  }, 800);
+}
+
+/* ===== BALLOON GENERATOR ===== */
+const colors = ["#ff4d6d","#ffd166","#06d6a0","#4cc9f0","#f72585"];
+
+function createBalloon(){
+  const b = document.createElement("div");
+  b.className = "balloon";
+
+  b.style.left = Math.random() * 100 + "vw";
+  b.style.background = colors[Math.floor(Math.random()*colors.length)];
+
+  b.style.animationDuration = (5 + Math.random()*5) + "s";
+  b.style.width = (25 + Math.random()*25) + "px";
+  b.style.height = (35 + Math.random()*30) + "px";
+
+  document.body.appendChild(b);
+
+  setTimeout(() => b.remove(), 12000);
+}
+
+setInterval(createBalloon, 150);
+
+function reveal(){
+  document.getElementById("page2").style.display = "none";
+  document.getElementById("cakePage").style.display = "flex";
+
+  setInterval(() => {
+    confetti({
+      particleCount: 100,
+      spread: 90,
+      origin: { y: 0.6 }
+    });
+  }, 800);
+}
+
+function cutCake(){
+  document.getElementById("cake").classList.add("cut");
+
+  setTimeout(() => {
+    document.getElementById("cakePage").innerHTML = `
+      <h1>🎉 Surprise Message 🎉</h1>
+      <p style="max-width:600px; font-size:18px; line-height:1.6;">
+        Happy Birthday! 🎂✨<br><br>
+        Today is not just your birthday, it’s a reminder of how special you are.  
+        I hope this year gives you everything you’ve been wishing for — success, peace, and endless smiles. 💖<br><br>
+        Keep shining always ✨ and never change the amazing person you are.  
+        Enjoy your day to the fullest! 🎉
+      </p>
+    `;
+  }, 700);
+}
+function cutCake(){
+  document.getElementById("cake").classList.add("cut");
+
+  setTimeout(() => {
+    document.getElementById("cakePage").innerHTML = `
+      <h1>💖 Birthday Wish 💖</h1>
+      <p style="max-width:600px; font-size:18px; line-height:1.6;">
+        Happy Birthday 🎂✨<br><br>
+        You are truly special and deserve all happiness in the world.  
+        I hope this year brings success, peace, and endless smiles to your life 💖  
+        Keep shining always ✨
+      </p>
+
+      <button onclick="showSurprise()" style="margin-top:20px; padding:12px 20px; font-size:16px;">
+        Here's a surprise for you 🎁
+      </button>
+    `;
+  }, 700);
+}
+function showSurprise(){
+  document.getElementById("cakePage").style.display = "none";
+  document.getElementById("surprisePage").style.display = "flex";
+}
+function finalPage(){
+  document.getElementById("surprisePage").style.display = "none";
+  document.getElementById("finalPage").style.display = "flex";
+
+  setInterval(() => {
+  confetti({
+    particleCount: 200,
+    spread: 120,
+    startVelocity: 40,
+    origin: { y: 0.6 }
+  });
+}, 600);
+}
+</script>
+
+</body>
+</html>
